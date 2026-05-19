@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Módulo Alertas - PixquiLux
+   Reutiliza poles + dashboard. Aquí van piezas únicas: toolbar grid,
+   celdas de tabla y secciones del modal de detalle.
+   ========================================================================== */
+
+.alerts-page { display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- Toolbar de filtros (7 celdas) ---------- */
+.alerts-toolbar {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr) auto auto;
+  gap: 12px;
+  align-items: end;
+  padding: 14px 16px;
+  background: rgba(21, 28, 54, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+@media (max-width: 1200px) {
+  .alerts-toolbar { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 760px) {
+  .alerts-toolbar { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Celda de evento (en tabla) ---------- */
+.alerts-cell-event {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 220px;
+}
+.alerts-cell-event small {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+/* ==========================================================================
+   Modales exclusivos del módulo Alertas
+   ==========================================================================
+   Sistema de modales propio del módulo (NO REUTILIZABLE por otros módulos).
+   Evita que las clases globales .modal-backdrop / .modal-card de Postes,
+   Bitácora o Mantenimiento choquen con los modales de Alertas cuando dos
+   están abiertos a la vez. Los modales secundarios (action, simulate,
+   maintenance, trazabilidad) se apilan ENCIMA del modal de detalle.
+   ========================================================================== */
+
+.alerts-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 9, 22, 0.66);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 1100; /* > .modal-backdrop (90) → no se traba con panel de poste */
+}
+.alerts-modal-backdrop.alerts-modal-backdrop-secondary {
+  z-index: 1200; /* modales que abren ENCIMA del modal de detalle */
+  background: rgba(5, 9, 22, 0.55);
+}
+
+.alerts-modal-card {
+  background: #0f1730;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(560px, 96vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.alerts-modal-card-lg     { width: min(960px, 96vw); }
+.alerts-modal-card-md     { width: min(720px, 96vw); }
+.alerts-modal-card-sm     { width: min(560px, 96vw); }
+
+.alerts-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.alerts-modal-head h3 { margin: 0; font-size: 17px; }
+.alerts-modal-subtitle { margin: 4px 0 0; color: var(--text-muted); font-size: 12px; }
+
+.alerts-modal-close {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.alerts-modal-close:hover { color: var(--text); border-color: var(--line-strong); }
+
+.alerts-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.alerts-modal-actions button {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.alerts-modal-actions button:hover:not(:disabled) { border-color: var(--line-strong); }
+.alerts-modal-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+.alerts-modal-actions .primary-btn { /* heredada del global */ }
+
+/* Compatibilidad con clases existentes dentro de cuerpo de modal de alertas */
+.alerts-modal-card label { display: grid; gap: 4px; font-size: 12px; color: var(--text-muted); }
+.alerts-modal-card .pole-form-section-grid,
+.alerts-modal-card .pole-form-field,
+.alerts-modal-card .pole-form-errors,
+.alerts-modal-card .pole-form-warning { /* mantiene look & feel ya definido en Poles.css */ }
+
+.alerts-detail-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.alerts-detail-title-row h3 { margin: 0; font-size: 17px; }
+
+.alerts-detail-summary {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.alerts-detail-summary h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--text);
+}
+.alerts-detail-summary p { margin: 0; font-size: 13px; }
+
+.alerts-detail-times {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.alerts-detail-times strong { color: var(--text); font-weight: 600; }
+
+.alerts-detail-section-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.alert-trace-meta {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  background: rgba(0,0,0,0.25);
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}

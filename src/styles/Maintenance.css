@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Módulo Mantenimiento - PixquiLux
+   Reutiliza poles + dashboard. Aquí solo van piezas propias: toolbar grid,
+   modales del módulo, timeline y bloques del detalle.
+   ========================================================================== */
+
+.maintenance-page { display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- Toolbar de filtros ---------- */
+.maintenance-toolbar {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr) auto auto auto auto;
+  gap: 12px;
+  align-items: end;
+  padding: 14px 16px;
+  background: rgba(21, 28, 54, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+@media (max-width: 1280px) {
+  .maintenance-toolbar { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 760px) {
+  .maintenance-toolbar { grid-template-columns: 1fr 1fr; }
+}
+
+.maintenance-section-title {
+  margin: 4px 0 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ==========================================================================
+   Modales propios del módulo Mantenimiento (no reutilizables)
+   z-index por encima de modales de Postes para evitar choques.
+   ========================================================================== */
+.maintenance-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 9, 22, 0.86);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 1100;
+}
+.maintenance-modal-backdrop-secondary {
+  z-index: 1200;
+  background: rgba(5, 9, 22, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+.maintenance-modal-card {
+  background: #0f1730;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(560px, 96vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.maintenance-modal-card-lg { width: min(960px, 96vw); }
+.maintenance-modal-card-md { width: min(720px, 96vw); }
+.maintenance-modal-card-sm { width: min(560px, 96vw); }
+
+.maintenance-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.maintenance-modal-head h3 { margin: 0; font-size: 17px; }
+.maintenance-modal-subtitle { margin: 4px 0 0; color: var(--text-muted); font-size: 12px; }
+
+.maintenance-modal-close {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.maintenance-modal-close:hover { color: var(--text); border-color: var(--line-strong); }
+
+.maintenance-modal-card label { display: grid; gap: 4px; font-size: 12px; color: var(--text-muted); }
+
+/* Evita que selects/inputs con texto largo (p. ej. "Tipo de reporte")
+   se desborden y se empalmen sobre la columna contigua del grid. */
+.maintenance-modal-card .pole-form-section-grid { min-width: 0; }
+.maintenance-modal-card .pole-form-field { min-width: 0; }
+.maintenance-modal-card .pole-form-field input,
+.maintenance-modal-card .pole-form-field select,
+.maintenance-modal-card .pole-form-field textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.maintenance-modal-card .pole-form-field select { text-overflow: ellipsis; }
+
+.maintenance-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.maintenance-modal-actions button {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.maintenance-modal-actions button:hover:not(:disabled) { border-color: var(--line-strong); }
+.maintenance-modal-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Detalle ---------- */
+.maintenance-detail-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.maintenance-detail-title-row h3 { margin: 0; font-size: 17px; }
+
+.maintenance-detail-summary {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.maintenance-detail-summary h4 { margin: 0 0 6px; font-size: 14px; color: var(--text); }
+.maintenance-detail-summary p { margin: 0; font-size: 13px; }
+
+.maintenance-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+@media (max-width: 820px) {
+  .maintenance-related-grid { grid-template-columns: 1fr; }
+}
+.maintenance-related-block {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.maintenance-kv { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.maintenance-kv li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+}
+.maintenance-kv li span { color: var(--text-muted); }
+.maintenance-kv li strong { color: var(--text); font-weight: 600; text-align: right; }
+
+.maintenance-device-chips {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- Acciones rápidas ---------- */
+.maintenance-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.maintenance-quick-actions button {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.maintenance-quick-actions button:hover:not(:disabled) { border-color: var(--line-strong); }
+.maintenance-quick-actions button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- Línea de tiempo ---------- */
+.maintenance-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 0 4px;
+  display: grid;
+  gap: 4px;
+}
+.maintenance-timeline-item {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  padding: 0 0 14px 0;
+}
+.maintenance-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 22px;
+  bottom: -4px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.maintenance-timeline-item:last-child::before { display: none; }
+.maintenance-timeline-dot {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text-muted);
+}
+.maintenance-timeline-body { flex: 1; }
+.maintenance-timeline-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.maintenance-timeline-head strong { font-size: 13px; color: var(--text); }
+
+.maintenance-trace-meta {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}

@@ -1,0 +1,547 @@
+/* ==========================================================================
+   Módulo Trayecto Seguro - PixquiLux
+   Reutiliza dashboard-hero, kpi-card-pro, map-toolbar y piezas de Poles.
+   Aquí solo van piezas propias: planner, summary, mapa SVG, pasos, panel activo.
+   ========================================================================== */
+
+.safe-route-page { display: flex; flex-direction: column; gap: 16px; }
+
+.safe-route-embedded {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.route-section-head h3 {
+  margin: 0;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.route-section-head p { margin: 4px 0 0; }
+
+.safe-route-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+}
+.safe-route-main { display: grid; gap: 16px; min-width: 0; }
+.safe-route-aside { display: grid; gap: 14px; position: sticky; top: 90px; }
+
+@media (max-width: 1100px) {
+  .safe-route-grid { grid-template-columns: 1fr; }
+  .safe-route-aside { position: static; }
+}
+
+/* ---------- Planner ---------- */
+.route-planner { display: grid; gap: 14px; padding: 18px 20px; }
+.route-planner-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.route-planner-head h3 { margin: 0; font-size: 16px; }
+.route-planner-head svg { color: var(--text-muted); }
+
+.route-planner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.route-planner-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.route-planner-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text);
+  cursor: pointer;
+}
+.route-planner-toggle input { width: 15px; height: 15px; }
+
+.route-detected-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(96, 165, 250, 0.10);
+  border: 1px solid rgba(96, 165, 250, 0.30);
+  color: #93c5fd;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Selección de origen/destino por mapa */
+.route-pick-status {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .route-pick-status { grid-template-columns: 1fr; }
+}
+.route-pick-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+.route-pick-chip svg { color: var(--text-muted); flex-shrink: 0; }
+.route-pick-chip small {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+}
+.route-pick-chip strong { font-size: 13px; color: var(--text); }
+.route-pick-chip.is-set {
+  border-color: rgba(52, 211, 153, 0.40);
+  background: rgba(52, 211, 153, 0.08);
+}
+.route-pick-chip.is-set svg { color: var(--ok-green); }
+.route-pick-chip.is-picking {
+  border-color: rgba(96, 165, 250, 0.50);
+  background: rgba(96, 165, 250, 0.10);
+}
+.route-pick-chip.is-picking svg { color: #93c5fd; }
+
+.route-pick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Cursor de mira cuando el mapa espera un clic de ruta */
+.leaflet-route-picking .leaflet-container {
+  cursor: crosshair;
+}
+
+/* ---------- Summary ---------- */
+.route-summary { display: grid; gap: 14px; padding: 18px 20px; }
+.route-summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.route-summary-head h3 { margin: 0; font-size: 16px; }
+
+.route-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+.route-summary-stat {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 4px;
+}
+.route-summary-stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.route-summary-stat strong { font-size: 16px; color: var(--text); }
+
+.route-summary-reason,
+.route-summary-avoided {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--light-yellow);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.route-summary-reason strong,
+.route-summary-avoided strong { color: var(--text); }
+.route-summary-actions { flex-wrap: wrap; }
+
+/* ---------- Warnings ---------- */
+.route-warnings { display: grid; gap: 8px; }
+.route-warning-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.route-warning-warn {
+  background: rgba(255, 214, 107, 0.10);
+  border: 1px solid rgba(255, 214, 107, 0.32);
+  color: var(--light-yellow);
+}
+.route-warning-neutral {
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.30);
+  color: #cbd5f5;
+}
+
+/* ---------- Mapa SVG ---------- */
+.route-map-card { display: grid; gap: 12px; padding: 16px 18px; }
+.route-map-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.route-map-card-head h3 {
+  margin: 0;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.route-map-preview {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0d1430 0%, #11183a 100%);
+  overflow: hidden;
+}
+.route-map-preview svg { display: block; width: 100%; height: auto; }
+.route-map-preview-empty {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.route-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.route-map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.route-map-legend i {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* ---------- Pasos ---------- */
+.route-steps-card { display: grid; gap: 12px; padding: 16px 18px; }
+.route-steps-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.route-steps-card header h3 { margin: 0; font-size: 15px; }
+
+.route-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.route-step {
+  display: flex;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+}
+.route-step-mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  color: var(--text-muted);
+}
+.route-step-reached { border-color: rgba(52, 211, 153, 0.4); }
+.route-step-reached .route-step-mark { color: var(--ok-green); }
+.route-step-ok    { border-left: 3px solid var(--ok-green); }
+.route-step-warn  { border-left: 3px solid var(--light-yellow); }
+.route-step-critical { border-left: 3px solid var(--alert-red); }
+.route-step-neutral  { border-left: 3px solid var(--neutral-gray); }
+.route-step-info  { border-left: 3px solid #60a5fa; }
+.route-step-body { display: grid; gap: 4px; flex: 1; min-width: 0; }
+.route-step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.route-step-head strong { font-size: 13px; }
+.route-step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.route-step-meta span { display: inline-flex; align-items: center; gap: 4px; }
+
+/* ---------- Panel activo ---------- */
+.active-route-panel { display: grid; gap: 16px; padding: 18px 20px; }
+.active-route-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.active-route-head h3 {
+  margin: 0;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.active-route-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.active-route-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.active-route-progress {
+  display: grid;
+  gap: 8px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.active-route-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.active-route-progress-head strong { color: var(--text); }
+.active-route-progress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.active-route-progress-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.active-route-progress-meta strong { color: var(--text); }
+
+.active-route-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.active-route-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.active-route-actions button:hover { border-color: var(--line-strong); }
+
+.active-route-sim {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+.active-route-sim h5 {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ---------- Modales de ruta ---------- */
+.modal-card.route-modal { width: min(560px, 96vw); }
+.modal-card.route-emergency-modal { width: min(560px, 96vw); }
+
+.route-checkin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.route-checkin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.route-checkin-btn:hover { border-color: var(--line-strong); }
+.route-checkin-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.route-checkin-ok {
+  border-color: rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.10);
+  color: var(--ok-green);
+}
+.route-checkin-warn {
+  border-color: rgba(255, 214, 107, 0.4);
+  background: rgba(255, 214, 107, 0.10);
+  color: var(--light-yellow);
+}
+.route-checkin-danger {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.12);
+  color: #fda4af;
+}
+
+@media (max-width: 520px) {
+  .route-checkin-grid { grid-template-columns: 1fr; }
+}
+
+.route-deviation-info {
+  display: grid;
+  gap: 8px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.route-deviation-info > div { display: grid; gap: 2px; }
+.route-deviation-info small {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+}
+.route-deviation-info strong { font-size: 13px; color: var(--text); }
+
+.route-emergency-actions-info {
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.28);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.route-emergency-actions-info h5 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #fda4af;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.route-emergency-actions-info ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+/* ---------- Historial ---------- */
+.route-history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.route-history-head h3 {
+  margin: 0;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.route-history-filters { display: flex; gap: 10px; }
+.route-history-filters label {
+  display: grid;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.route-history-filters select {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12.5px;
+}
+
+/* ---------- Aside ---------- */
+.trusted-contact-card { display: grid; gap: 10px; padding: 16px 18px; }
+.trusted-contact-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.trusted-contact-card h4 {
+  margin: 0;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.trusted-contact-body { display: grid; gap: 4px; }
+.trusted-contact-body > strong { font-size: 15px; color: var(--text); }
+.trusted-contact-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.trusted-contact-channels span { display: inline-flex; align-items: center; gap: 5px; }
+.trusted-contact-note { font-size: 11.5px; margin: 6px 0 0; }
+.trusted-contact-card-empty { color: var(--text-muted); }
+
+.safe-route-help { display: grid; gap: 8px; padding: 16px 18px; }
+.safe-route-help h4 {
+  margin: 0;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.safe-route-help ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.safe-route-help p { margin: 4px 0 0; font-size: 11.5px; }

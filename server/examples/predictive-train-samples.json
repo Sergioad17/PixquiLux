@@ -1,0 +1,16 @@
+{
+  "samples": [
+    { "context": { "poleOff": true, "zoneRecentAlerts": true, "affectsSafeRoute": true }, "risk_score": 90 },
+    { "context": { "lowLight": true, "zoneRecentAlerts": true }, "risk_score": 62 },
+    { "context": { "communicationOffline": true, "pendingMaintenance": true }, "risk_score": 70 },
+    { "context": { "cameraObstructed": true, "affectsSafeRoute": true }, "risk_score": 78 },
+    { "context": { "helpButtonActive": true, "zoneRecentAlerts": true }, "risk_score": 97 },
+    { "context": { "abnormalConsumption": true, "highIntensityWithoutMotion": true }, "risk_score": 55 },
+    { "context": { "goodLighting": true, "lowAlertHistoryZone": true }, "risk_score": 18 },
+    { "context": { "lowLight": true, "pendingMaintenance": true, "repeatedFailures": true }, "risk_score": 68 },
+    { "context": { "zoneUnmonitored": true, "affectsSafeRoute": true }, "risk_score": 83 },
+    { "context": { "nightAbruptMovement": true, "zoneRecentAlerts": true }, "risk_score": 88 },
+    { "context": { "smartSupportNearby": true, "goodLighting": true }, "risk_score": 20 },
+    { "context": { "possibleDangerousObject": true, "helpButtonActive": true }, "risk_score": 100 }
+  ]
+}

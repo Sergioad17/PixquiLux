@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Módulo Bitácora - PixquiLux
+   Se alinea al lenguaje visual del sistema: dashboard-hero, kpi-card-pro,
+   map-toolbar, poles-table, poles-row-actions, modal-card. Aquí solo van
+   piezas propias de la bitácora: toolbar grid de filtros, badges de
+   módulo/origen, modal de detalle y línea de tiempo.
+   ========================================================================== */
+
+.logs-page { display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- Toolbar de filtros ---------- */
+.logs-toolbar {
+  display: grid;
+  grid-template-columns: 2fr repeat(5, 1fr) auto auto;
+  gap: 12px;
+  align-items: end;
+  padding: 14px 16px;
+  background: rgba(21, 28, 54, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.logs-toolbar-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr) auto auto;
+  gap: 12px;
+  align-items: end;
+  padding: 12px 16px;
+  background: rgba(21, 28, 54, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+@media (max-width: 1200px) {
+  .logs-toolbar, .logs-toolbar-row { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 760px) {
+  .logs-toolbar, .logs-toolbar-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Celda compuesta de descripción ---------- */
+.logs-cell-event {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 260px;
+  max-width: 460px;
+}
+.logs-cell-event strong { font-size: 13px; color: var(--text); font-weight: 600; }
+.logs-cell-event small { color: var(--text-muted); font-size: 11.5px; line-height: 1.4; }
+
+.logs-cell-context {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+}
+.logs-cell-context small { color: var(--text-muted); }
+
+/* ---------- Badges propios (módulo + origen) ---------- */
+.log-badge-module {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  white-space: nowrap;
+}
+.log-badge-module-postes       { color: #93c5fd; border-color: rgba(96,165,250,0.4);  background: rgba(96,165,250,0.10); }
+.log-badge-module-alertas      { color: #fda4af; border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.10); }
+.log-badge-module-trayecto_seguro { color: #c4b5fd; border-color: rgba(167,139,250,0.4); background: rgba(167,139,250,0.10); }
+.log-badge-module-diagnostico  { color: #fcd34d; border-color: rgba(252,211,77,0.4);  background: rgba(252,211,77,0.10); }
+.log-badge-module-mantenimiento{ color: #f59e0b; border-color: rgba(245,158,11,0.4);  background: rgba(245,158,11,0.10); }
+.log-badge-module-mapa         { color: #67e8f9; border-color: rgba(103,232,249,0.4); background: rgba(103,232,249,0.10); }
+.log-badge-module-energia      { color: var(--light-yellow); border-color: rgba(255,214,107,0.4); background: rgba(255,214,107,0.10); }
+.log-badge-module-sistema      { color: var(--text-muted); }
+.log-badge-module-inicio       { color: var(--ok-green); border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.10); }
+.log-badge-module-notificaciones { color: #f0abfc; border-color: rgba(240,171,252,0.4); background: rgba(240,171,252,0.10); }
+
+.log-badge-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.log-badge-source-system     { color: #cbd5f5; border-color: rgba(148,163,184,0.35); }
+.log-badge-source-auto       { color: #93c5fd; border-color: rgba(96,165,250,0.40); }
+.log-badge-source-user       { color: var(--ok-green); border-color: rgba(52,211,153,0.40); }
+.log-badge-source-simulation { color: var(--light-yellow); border-color: rgba(255,214,107,0.45); }
+.log-badge-source-sensor     { color: #c4b5fd; border-color: rgba(167,139,250,0.40); }
+.log-badge-source-camera     { color: #67e8f9; border-color: rgba(103,232,249,0.40); }
+
+/* ---------- Indicador de tiempo + ID ---------- */
+.logs-time-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+.logs-time-cell strong { font-size: 12.5px; color: var(--text); font-weight: 600; }
+.logs-time-cell small { font-size: 11px; color: var(--text-muted); }
+
+/* ---------- Paginación ---------- */
+.logs-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(21, 28, 54, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.logs-pagination-actions { display: flex; gap: 8px; align-items: center; }
+.logs-pagination-actions button {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.logs-pagination-actions button:hover { border-color: var(--line-strong); }
+.logs-pagination-actions button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- Modal de detalle ---------- */
+.modal-card.log-detail-modal { width: min(960px, 96vw); }
+.modal-card.log-timeline-modal { width: min(820px, 96vw); }
+
+.logs-detail-summary {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.logs-detail-summary h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--text);
+}
+.logs-detail-summary p { margin: 0; font-size: 13px; color: var(--text); }
+.logs-detail-meta {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.logs-detail-meta strong { color: var(--text); font-weight: 600; }
+
+.logs-detail-section-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.logs-detail-jsonbox {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  background: rgba(0,0,0,0.25);
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+/* ---------- Línea de tiempo ---------- */
+.logs-timeline {
+  display: grid;
+  gap: 8px;
+  position: relative;
+  padding-left: 22px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.logs-timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.logs-timeline-item {
+  position: relative;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.logs-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--light-yellow);
+  border: 2px solid #0f1730;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.logs-timeline-item header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.logs-timeline-item header strong { font-size: 13px; color: var(--text); }
+.logs-timeline-item p { margin: 4px 0 0; font-size: 12.5px; color: var(--text-muted); }
+.logs-timeline-item .logs-timeline-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.logs-timeline-empty {
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  background: rgba(255,255,255,0.02);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
+/* ---------- Información relacionada ---------- */
+.logs-related-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 800px) {
+  .logs-related-grid { grid-template-columns: 1fr; }
+}
+.logs-related-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.logs-related-card h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+}
+.logs-related-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+}
+.logs-related-row:last-child { border-bottom: none; }
+.logs-related-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+.logs-related-value { color: var(--text); font-weight: 500; text-align: right; }
+.logs-related-value-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  font-weight: 600;
+}
+.logs-related-empty {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ---------- Acciones del modal de detalle ---------- */
+.logs-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.logs-detail-actions button {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.logs-detail-actions button:hover { border-color: var(--line-strong); }
+.logs-detail-actions .logs-action-primary {
+  background: var(--light-yellow);
+  color: #0a1428;
+  border-color: var(--light-yellow);
+}
+.logs-detail-actions .logs-action-primary:hover { background: #ffe086; }

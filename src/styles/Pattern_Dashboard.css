@@ -1,0 +1,81 @@
+/* Pattern1 - Geometric hexagonal/triangular tiling (Dashboard) */
+.eco-pattern-dashboard {
+  --s: 174px;
+  --c1: #f4f5f6;
+  --c2: #ecebed;
+  --c3: #e3e2e3;
+  --glow-x: -9999px;
+  --glow-y: -9999px;
+
+  --_g: 0 120deg, #0000 0;
+
+  --pattern-bg:
+    conic-gradient(at calc(250%/3) calc(100%/3), var(--c3) var(--_g)),
+    conic-gradient(from -120deg at calc( 50%/3) calc(100%/3), var(--c2) var(--_g)),
+    conic-gradient(from  120deg at calc(100%/3) calc(250%/3), var(--c1) var(--_g)),
+    conic-gradient(from  120deg at calc(200%/3) calc(250%/3), var(--c1) var(--_g)),
+    conic-gradient(from -180deg at calc(100%/3) 50%, var(--c2) 60deg, var(--c1) var(--_g)),
+    conic-gradient(from   60deg at calc(200%/3) 50%, var(--c1) 60deg, var(--c3) var(--_g)),
+    conic-gradient(from  -60deg at 50% calc(100%/3), var(--c1) 120deg, var(--c2) 0 240deg, var(--c3) 0);
+
+  position: relative;
+  overflow: hidden;
+  background: var(--pattern-bg);
+  background-size: calc(var(--s) * 1.732) var(--s);
+  animation: eco-patternDriftDiag 30s linear infinite;
+}
+
+.eco-pattern-dashboard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  background: var(--pattern-bg);
+  background-size: calc(var(--s) * 1.732) var(--s);
+  animation: eco-patternDriftDiag 40s linear infinite;
+
+  transform-origin: var(--glow-x) var(--glow-y);
+  transform: scale(1.08);
+  filter: brightness(1.03);
+
+  -webkit-mask-image: radial-gradient(
+    280px circle at var(--glow-x) var(--glow-y),
+    black 10%,
+    rgba(0, 0, 0, 0.5) 45%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    280px circle at var(--glow-x) var(--glow-y),
+    black 10%,
+    rgba(0, 0, 0, 0.5) 45%,
+    transparent 75%
+  );
+}
+
+.eco-pattern-dashboard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    500px circle at var(--glow-x) var(--glow-y),
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 60%
+  );
+  mix-blend-mode: overlay;
+  transition: opacity 0.4s ease;
+}
+
+.eco-pattern-dashboard > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes eco-patternDriftDiag {
+  from { background-position: 0 0; }
+  to { background-position: calc(var(--s) * -3.464) calc(var(--s) * 2); }
+}

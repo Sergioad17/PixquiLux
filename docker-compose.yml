@@ -1,0 +1,55 @@
+﻿services:
+  db:
+    image: postgres:16-alpine
+    container_name: pixquilux-db
+    environment:
+      POSTGRES_DB: pixquilux
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pixquilux-db-data:/var/lib/postgresql/data
+      - ./Database/migrations/001_alumbrado_schema.sql:/docker-entrypoint-initdb.d/001_alumbrado_schema.sql:ro
+      - ./Database/migrations/002_poles_module_seed.sql:/docker-entrypoint-initdb.d/002_poles_module_seed.sql:ro
+      - ./Database/migrations/003_pix_legacy_seed.sql:/docker-entrypoint-initdb.d/003_pix_legacy_seed.sql:ro
+      - ./Database/migrations/004_alert_audit_logs.sql:/docker-entrypoint-initdb.d/004_alert_audit_logs.sql:ro
+      - ./Database/migrations/005_safe_routes_module.sql:/docker-entrypoint-initdb.d/005_safe_routes_module.sql:ro
+      - ./Database/migrations/006_more_poles_mante.sql:/docker-entrypoint-initdb.d/006_more_poles_mante.sql:ro
+      - ./Database/migrations/007_intelligent_diagnostics.sql:/docker-entrypoint-initdb.d/007_intelligent_diagnostics.sql:ro
+      - ./Database/migrations/008_system_audit_logs.sql:/docker-entrypoint-initdb.d/008_system_audit_logs.sql:ro
+      - ./Database/migrations/009_settings_module.sql:/docker-entrypoint-initdb.d/009_settings_module.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pixquilux"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: pixquilux-api
+    environment:
+      PORT: 4000
+      DATABASE_URL: postgres://postgres:postgres@db:5432/pixquilux
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:4000/api
+    container_name: pixquilux-web
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  pixquilux-db-data:
