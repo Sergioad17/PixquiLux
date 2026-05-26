@@ -63,7 +63,7 @@ export async function createSettingsAuditLog(payload = {}, { client } = {}) {
     await createSystemAuditLog({
       organization_id,
       user_id,
-      module_name: 'sistema',
+      module_name: 'configuracion',
       action,
       entity_type,
       entity_id,
